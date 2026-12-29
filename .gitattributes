@@ -1,0 +1,3 @@
+*.mp3 binary
+public/index.html -text
+src/worker.js -text
