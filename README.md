@@ -38,10 +38,12 @@ It asks you to sign in to Cloudflare the first time.
 
 ## Sync code
 
-The 20-character sync code is a password. Never commit it here.
+The 20-character sync code is a password. Never commit it here. The Worker stores only a hash of it.
+
+To run your own copy, create your own D1 database and put its id in `wrangler.jsonc`.
 
 ## Credits
 
 - Guitars and bass: [Karoryfer sample libraries](https://github.com/sfzinstruments), public domain (CC0).
 - Drums: Virtuosity Drums, played by Austin McMahon, public domain (CC0).
-- Studio jam and coach voice: generated with ElevenLabs. Check your ElevenLabs plan's terms before sharing or selling them.
+- Studio jam and coach voice: generated with ElevenLabs. They are here as part of this app and are not offered for reuse. ElevenLabs' terms apply.
