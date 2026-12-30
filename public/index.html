@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Woodshed guitar</title>
-<meta name="claude:search" content="Guitar practice app with scrolling tabs, chord charts, a jam mode with backing drums and bass, a 30-lesson learning path with scoring, stars, streaks and a practice calendar, a guitar amp with pedals and recording, a metronome, spoken lesson tips, progress sync, a scale trainer with fretboard positions and tips, a chord finder and a tuner. Recorded acoustic, clean and crunch electric guitar sounds, bass and drums. Pick a song, slow it down, loop bars, or load your own audio file and get estimated chords. Cherry red with a dark rosewood tab lane. Similar to guitar learning and tab player apps.">
+<meta name="claude:search" content="Guitar practice app with scrolling tabs, chord charts, a jam mode with backing drums and bass, a 30-lesson learning path with scoring, stars, streaks and a practice calendar, a guitar amp with pedals and recording, a metronome, spoken lesson tips, progress sync, a scale trainer with fretboard positions and tips, a chord finder and a tuner. Recorded acoustic, clean and crunch electric guitar sounds, bass and drums. Pick a song, slow it down, loop bars, or load your own audio file and get estimated chords. Heavy metal look: painted horned guitarist under a blood moon, black iron panels, molten orange buttons and teal lightning. Similar to guitar learning and tab player apps.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=New+Rocker&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#6e1322;--deep:#260b0e;--mid:#4a0d18;--ink:#fff4e4;--dim:#f0c9bd;--hit:#46dcc8;--line:#a3485300}
+:root{color-scheme:dark;--bg:#0b0808;--deep:#120b0a;--mid:#2b1613;--ink:#fff4e4;--dim:#e2c3ae;--hit:#46dcc8;--fire:linear-gradient(#ffc062,#ff7a26 55%,#e2480f);--edge:#6d3322;--rock:"New Rocker","Barlow Condensed","Arial Narrow",serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -14,8 +14,8 @@ h1{font-size:34px}h2{font-size:32px}h3{font-size:22px}p{margin:0;max-width:68ch}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button,select{min-height:44px;border:0;border-radius:8px;background:var(--mid);padding:8px 14px;cursor:pointer}
-button[aria-pressed=true],button[aria-current=page],button.go{background:var(--ink);color:#3a0a13;font-weight:600}
-input[type=number],input[type=text],textarea{background:var(--deep);border:1px solid #a14a56;border-radius:8px;padding:9px 12px;min-height:44px}
+button[aria-pressed=true],button[aria-current=page],button.go{background:var(--ink);color:#1d0700;font-weight:600}
+input[type=number],input[type=text],textarea{background:var(--deep);border:1px solid #6d3322;border-radius:8px;padding:9px 12px;min-height:44px}
 input[type=range],input[type=checkbox]{accent-color:var(--hit)}input[type=checkbox]{width:20px;height:20px}
 :focus-visible{outline:3px solid var(--hit);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row label{display:flex;gap:8px;align-items:center;min-height:44px}
@@ -33,7 +33,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 <button data-v="learn">Learn</button><button data-v="play">Songs</button><button data-v="amp">Amp</button><button data-v="tuner">Tuner</button><button data-v="chords">Chords</button><button data-v="scales">Scales</button><button data-v="music">My music</button><button data-v="add">Add a song</button></nav></div></header><p id="sndmsg" role="status" class="w" style="padding-block:8px" hidden></p>
 
 <style>
-.stage{background:var(--deep);padding-block:18px}
+.stage{background:#0d0807c9;padding-block:18px}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}
 #lane{display:block;width:100%;height:270px;touch-action:pan-y;cursor:grab}
 .now{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;min-height:270px}
@@ -44,7 +44,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .bars button.on{background:var(--hit);color:#08302b}
 .fb{overflow-x:auto}.fb svg{display:block;width:100%;min-width:680px;height:auto}
 .ctl{padding-block:16px 34px;display:grid;gap:12px}
-#beats{display:flex;gap:7px}#beats i{width:13px;height:13px;border-radius:50%;background:#7b3640}#beats i.on{background:var(--hit)}
+#beats{display:flex;gap:7px}#beats i{width:13px;height:13px;border-radius:50%;background:#5a3329}#beats i.on{background:var(--hit)}
 #score{font-weight:600}
 @media(max-width:600px){.now{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}.now .big{font-size:48px}.bars{gap:4px}.bars button{font-size:17px}}
 </style>
@@ -53,13 +53,13 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:center}.hero h2{font-size:clamp(34px,5vw,52px);margin:4px 0 8px}
 .stats{display:flex;gap:26px;flex-wrap:wrap}.stats b{display:block;font:700 44px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--hit)}
 .lv{padding-block:20px 6px}.lv .row{justify-content:space-between;margin-bottom:8px}
-.neck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:repeating-linear-gradient(#0000 0 12px,#d8d2c8 12px 14px) 0 5px/100% 84px no-repeat,#4b211a;border-left:9px solid #e9d6c2;border-radius:0 8px 8px 0;height:92px}
+.neck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:repeating-linear-gradient(#0000 0 12px,#d8d2c8 12px 14px) 0 5px/100% 84px no-repeat,#1c1210;border-left:9px solid #e9d6c2;border-radius:0 8px 8px 0;height:92px}
 .neck button{background:none;border-right:3px solid #d9c0a8;border-radius:0;height:92px;padding:0;display:grid;place-items:center}
-.neck i{width:52px;height:52px;border-radius:50%;background:#fff4e4;color:#260b0e;display:grid;place-items:center;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}
-.neck .done i{background:var(--hit)}.neck .cur i{outline:4px solid #ff5a6b;outline-offset:3px}
+.neck i{width:52px;height:52px;border-radius:50%;background:#fff4e4;color:#140807;display:grid;place-items:center;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.neck .done i{background:var(--hit)}.neck .cur i{outline:4px solid #ff4a2e;outline-offset:3px}
 .nm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px 0 0 9px;font-size:15px;line-height:1.3;text-align:center}.nm small{display:block;color:var(--dim);font-size:13px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:430px;font-size:13px;text-align:center}.cal span{border-radius:6px;padding:9px 0;background:var(--mid)}.cal .a{background:#2f8f84}.cal .b{background:var(--hit);color:#08302b;font-weight:600}.cal .now2{outline:2px solid var(--ink)}.cal .fut{opacity:.4}
-.ach{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px}.ach li{padding-left:30px;position:relative;color:var(--dim)}.ach li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid #b9606c}.ach .got{color:var(--ink);font-weight:600}.ach .got::before{background:var(--hit);border-color:var(--hit)}
+.ach{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px}.ach li{padding-left:30px;position:relative;color:var(--dim)}.ach li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid #a8583c}.ach .got{color:var(--ink);font-weight:600}.ach .got::before{background:var(--hit);border-color:var(--hit)}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.nm{font-size:13px;gap:4px;padding-left:9px}.neck i{width:44px;height:44px}}
 </style>
 <section id="v-learn">
@@ -74,9 +74,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 </section>
 
 <style>
-.head{background:#1b0709;border:10px solid #3d1016;border-radius:16px;padding:18px}.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 22px}.knobs label{display:grid;gap:2px}.knobs input{width:100%}
-.grille{height:74px;margin-top:16px;border-radius:8px;background:repeating-linear-gradient(45deg,#5b3a2e 0 3px,#3a231b 3px 6px);display:grid;align-items:end;overflow:hidden}.grille i{display:block;height:12px;background:var(--hit);width:0}
-.pedals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pedals div{border-radius:12px;padding:12px;background:var(--mid);display:grid;gap:8px}.pedals div.on{background:#1d6b61}.pedals input{width:100%}
+.head{background:linear-gradient(#2a2523,#151110);border:10px solid #0a0808;outline:2px solid #b98a45;border-radius:14px;padding:18px;margin:2px}.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 22px}.knobs label{display:grid;gap:2px}.knobs input{width:100%}
+.grille{height:74px;margin-top:16px;border-radius:8px;background:repeating-linear-gradient(45deg,#0000 0 3px,#0a0808 3px 6px),repeating-linear-gradient(-45deg,#4a4440 0 3px,#221d1b 3px 6px);display:grid;align-items:end;overflow:hidden}.grille i{display:block;height:12px;background:var(--hit);width:0}
+.pedals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pedals div{border-radius:8px;padding:12px;border:1px solid var(--edge);background:linear-gradient(#3a1d17,#1c0f0d);display:grid;gap:8px}.pedals div.on{background:linear-gradient(#1d6b61,#0f3c37);border-color:var(--hit)}.pedals input{width:100%}
 </style>
 <section id="v-amp" hidden><div class="stage"><div class="w pad" style="padding-block:10px">
  <div><h2>Amp</h2><p>Plug in or play into the microphone, and hear your own guitar through an amp and pedals.</p></div>
@@ -97,7 +97,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
   <div id="chart" class="now" hidden><div><div class="big" id="cname"></div><div id="cdia"></div><p class="note" id="cnext"></p></div><div class="bars" id="bars"></div></div>
   <div id="jam" hidden><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="big" id="jname" style="font-size:56px;color:var(--hit)"></div><p class="note" id="jnext"></p></div><div class="fb" id="jfb"></div><p class="note" id="jhelp" style="margin-top:8px"></p></div>
  </div></div>
- <style>#res{background:var(--ink);color:#3a0a13;padding-block:18px}#res .big{font-size:60px}#res button{background:#6e1322;color:#fff4e4}#res .stars{font-size:34px;letter-spacing:4px;line-height:1}</style>
+ <style>#res{background:var(--ink);color:#1d0700;padding-block:18px}#res .big{font-size:60px}#res button{background:#2b1613;color:#fff4e4}#res .stars{font-size:34px;letter-spacing:4px;line-height:1}</style>
  <div id="res" hidden><div class="w row" style="gap:12px 30px"><div><div class="big" id="rpct"></div><div class="stars" id="rst"></div></div><div style="flex:1 1 260px"><h3 id="rhead"></h3><p id="rtxt"></p></div><div class="row"><button id="rweak">Practise weak bars</button><button id="ragain">Play again</button><button id="rnext">Next lesson</button></div></div></div>
  <div class="w ctl">
   <div class="row"><button id="play" class="go" style="min-width:104px">Play</button><button id="rew">Back to start</button><button id="next" hidden>Next note</button>
@@ -109,7 +109,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
    <label>Guitar sound <select id="snd"><option value="acoustic">Acoustic archtop</option><option value="electric">Clean Gretsch electric</option><option value="crunch">Crunch Gretsch electric</option></select></label>
    <button id="listen" aria-pressed="false">Listen to me</button><button id="wait" aria-pressed="false">Wait for me</button><span id="score" role="status"></span></div>
   <p class="note" id="micmsg">Listen scores each note through your microphone. Wear headphones, or it will hear the guide guitar instead of you. Playing an electric? Put your amp near the microphone, or play unplugged close to it. Space bar plays and stops.</p>
-  <p class="note">Guitars and bass: <a href="https://github.com/sfzinstruments">Karoryfer sample libraries</a>. Drums: Virtuosity Drums, played by Austin McMahon. Both are public domain (CC0). Studio jam and coach voice: generated with ElevenLabs.</p>
+  <p class="note">Guitars and bass: <a href="https://github.com/sfzinstruments">Karoryfer sample libraries</a>. Drums: Virtuosity Drums, played by Austin McMahon. Both are public domain (CC0). Studio jam, coach voice and background artwork: generated with ElevenLabs.</p>
  </div>
 </section>
 
@@ -133,10 +133,10 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
  <p class="note">Tap Strum to hear a shape. X means don't play that string, O means play it open.</p></div></div></section>
 
 <style>
-#sfb svg circle{cursor:pointer}#sfb .hot circle{fill:#ff5a6b}#sfb .hot text{fill:#fff}
+#sfb svg circle{cursor:pointer}#sfb .hot circle{fill:#ff4a2e}#sfb .hot text{fill:#fff}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 40px}.two h3{margin-bottom:8px}
-.two ol,.two ul{margin:0;padding-left:22px;display:grid;gap:9px}.lite{background:var(--bg);padding-block:28px 44px}
-#steps{list-style:none;padding:0}#steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #a14a56;padding-bottom:9px}
+.two ol,.two ul{margin:0;padding-left:22px;display:grid;gap:9px}.lite{background:#0b0808e6;padding-block:28px 44px}
+#steps{list-style:none;padding:0}#steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #6d3322;padding-bottom:9px}
 </style>
 <section id="v-scales" hidden><div class="stage"><div class="w pad" style="padding-block:10px">
  <div><h2 id="shead"></h2><p id="ssub" class="note"></p></div>
@@ -153,7 +153,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
   <div><h3>When something sounds wrong</h3><ul><li>Buzzing: move your finger closer to the fret wire.</li><li>Dead notes: arch your fingers so they clear the next string.</li><li>Ringing strings: rest the side of your picking hand on the low strings.</li><li>Stumbling at one spot: loop only those four notes at half speed.</li><li>Sore fingertips are normal at first. If your wrist or forearm hurts, stop and rest.</li></ul></div>
  </div></div></section>
 
-<style>input::file-selector-button{font:inherit;color:var(--ink);background:var(--mid);border:0;border-radius:8px;min-height:44px;padding:8px 14px;margin-right:12px;cursor:pointer}#needle{height:92px;position:relative;background:linear-gradient(90deg,#4a0d18 46%,#1d6b61 46% 54%,#4a0d18 54%);border-radius:10px;overflow:hidden}#needle i{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--ink);left:50%}</style>
+<style>input::file-selector-button{font:inherit;color:var(--ink);background:var(--mid);border:0;border-radius:8px;min-height:44px;padding:8px 14px;margin-right:12px;cursor:pointer}#needle{height:92px;position:relative;background:linear-gradient(90deg,#2b1613 46%,#1d6b61 46% 54%,#2b1613 54%);border-radius:10px;overflow:hidden}#needle i{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--ink);left:50%}</style>
 <section id="v-tuner" hidden><div class="stage"><div class="w pad" style="padding-block:10px">
  <h2>Tuner</h2><div class="row"><button id="tmic" class="go">Start tuner</button><label>Tuning <select id="tun"></select></label></div>
  <div class="row" style="align-items:baseline;gap:20px"><span class="big" id="tnote" style="font-size:88px;min-width:120px">–</span><span id="tmsg" role="status" style="font-size:20px">Press start, then pluck one string.</span></div>
@@ -167,6 +167,34 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
  <label for="ax">Tab and chords</label><textarea id="ax" rows="13" spellcheck="false" style="width:100%;font:15px/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto"></textarea>
  <div class="row"><button id="asave" class="go">Save and play</button><button id="adel" hidden>Delete this song</button><span id="amsg" role="status"></span></div>
  <p class="note">Put chords on a line between bars, such as | G | D | Em | C |. Two chords in one bar go side by side: | G D |. Text tabs don't store exact rhythm, so note timing comes from the spacing.</p></div></div></section>
+<style>
+/* Metal theme. The artwork sits behind everything; panels stay dark so text and tab are easy to read. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b0808b8,#0b0808d9),url(s/bg.jpg) 78% 0/cover}
+html{background:#0b0808}body{background:none}
+h1,h2,.hero h2{font-family:var(--rock);font-weight:400;letter-spacing:.01em}
+h1{font-size:46px;background:linear-gradient(#fff4e4 25%,#ffb054 55%,#e2480f 85%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:3px}
+header{background:linear-gradient(#050303,#160c0a);position:relative;padding-bottom:22px}
+header::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:linear-gradient(112deg,#0000 0 11%,#fff4e4 11% 12.4%,#0000 12.4% 31%,#0b0808 31% 33%,#0000 33% 57%,#fff4e4 57% 57.7%,#0000 57.7% 83%,#0b0808 83% 86%,#0000 86%) 0 0/430px 100%,linear-gradient(58deg,#0000 0 22%,#0b0808 22% 26%,#0000 26% 46%,#fff4e4 46% 47.6%,#0000 47.6% 71%,#0b0808 71% 73%,#0000 73%) 0 0/310px 100%,#f0601a}
+button,select{border:1px solid var(--edge);border-radius:5px;background:linear-gradient(#3b1e18,#1d0f0d)}
+button:hover{border-color:#ff7a26}#songs{padding-top:12px}#songs [aria-pressed=true] small,#songs [aria-current] small{opacity:1}
+button[aria-pressed=true],button[aria-current=page],button.go{background:var(--fire);border-color:#ffc98a;color:#1d0700}
+input[type=number],input[type=text],textarea{border-radius:5px}
+.bars button.on,#strip button.on{background:var(--hit);border-color:var(--hit)}
+#v-learn>.stage{background:linear-gradient(90deg,#0b0808 0,#0b0808b3 38%,#0b080800 62%),linear-gradient(#0b080800 72%,#0b0808),url(s/bg.jpg) 60% 7%/cover;padding-block:0}
+#v-learn .hero{min-height:clamp(400px,37vw,600px);grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;padding-block:30px}
+#v-learn .hero>div{max-width:min(540px,48%)}
+#v-learn .hero h2{font-size:clamp(42px,5.4vw,68px);text-shadow:0 2px 14px #000}
+#v-learn .hero p,#v-learn .stats{text-shadow:0 1px 6px #000}
+#lngo{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:14px 26px}
+.neck{background:repeating-linear-gradient(#0000 0 12px,#cfc8bd 12px 14px) 0 5px/100% 84px no-repeat,linear-gradient(#2a1a16,#130b0a);border-left-color:#e9dcc4;border-radius:0 4px 4px 0}
+.neck button,.neck button:hover{background:none;border:0;border-right:3px solid #b9ab97}
+.neck i{width:50px;height:56px;padding-bottom:6px;border-radius:46% 46% 50% 50%/30% 30% 70% 70%;background:linear-gradient(#fff4e4,#d9c3a0);box-shadow:0 3px 0 #0009}
+.neck button:hover i{background:var(--fire)}.neck .done i{background:var(--hit)}.neck .cur i{background:var(--fire);outline:0;box-shadow:0 0 0 3px #1c1210,0 0 0 6px #ff7a26}
+.cal span{border:1px solid #4b2c24}
+#res{border-block:4px solid #f0601a}
+@media(max-width:760px){#v-learn>.stage{background:linear-gradient(#0b080800 34%,#0b0808d9 58%,#0b0808 80%),url(s/bg.jpg) 80% 0/auto 390px no-repeat,#0b0808}
+#v-learn .hero{align-content:end;min-height:590px;padding-block:270px 22px;gap:18px}#v-learn .hero>div{max-width:100%}.neck i{width:42px;height:48px}h1{font-size:40px}}
+</style>
 </main>
 
 <script id="core">
@@ -342,28 +370,28 @@ function diagram(name,f){if(!f)return`<p class="note">No diagram stored for ${es
  for(let i=0;i<6;i++)s+=`<path d="M${X(i)} 30V${Y(R)}" stroke="#fff4e4" stroke-width="${2.6-i*.3}"/>`;for(let r=0;r<=R;r++)s+=`<path d="M24 ${Y(r)}H144" stroke="#fff4e4" stroke-width="${r===0&&b===1?6:1}"/>`;
  f.forEach((x,i)=>{s+=x<=0?`<text x="${X(i)}" y="20" text-anchor="middle" font-size="15">${x<0?'X':'O'}</text>`:`<circle cx="${X(i)}" cy="${Y(x-b)+13.5}" r="9.5" fill="#46dcc8"/>`});
  if(b>1)s+=`<text x="158" y="${Y(0)+19}" font-size="15">${b}</text>`;return`<svg class="dia" viewBox="0 0 176 ${Y(R)+6}" fill="#fff4e4" role="img" aria-label="${esc(name)}: ${f.map(x=>x<0?'x':x).join(' ')}">${s}</svg>`}
-function board(scale,root,ch){const X=f=>f?40+(f-.5)*68:20,Y=s=>22+s*30;let s=`<rect x="40" y="8" width="1020" height="178" fill="#4b211a"/>`;
+function board(scale,root,ch){const X=f=>f?40+(f-.5)*68:20,Y=s=>22+s*30;let s=`<rect x="40" y="8" width="1020" height="178" fill="#1c1210"/>`;
  for(const f of[3,5,7,9,15])s+=`<circle cx="${X(f)}" cy="97" r="8" fill="#e9d6c2" opacity=".45"/>`;s+=`<circle cx="${X(12)}" cy="67" r="8" fill="#e9d6c2" opacity=".45"/><circle cx="${X(12)}" cy="127" r="8" fill="#e9d6c2" opacity=".45"/>`;
- for(let f=0;f<=15;f++)s+=`<path d="M${40+f*68} 8V186" stroke="#d9c0a8" stroke-width="${f?2:7}"/>`+(f?`<text x="${X(f)}" y="208" text-anchor="middle" font-size="15" fill="#f0c9bd">${f}</text>`:'');
+ for(let f=0;f<=15;f++)s+=`<path d="M${40+f*68} 8V186" stroke="#d9c0a8" stroke-width="${f?2:7}"/>`+(f?`<text x="${X(f)}" y="208" text-anchor="middle" font-size="15" fill="#e2c3ae">${f}</text>`:'');
  for(let g=0;g<6;g++){s+=`<path d="M40 ${Y(g)}H1060" stroke="#d8d2c8" stroke-width="${1+g*.45}"/>`;for(let f=0;f<=15;f++){const p=(STR[g]+f)%12,inS=scale.includes((p-root+12)%12),inC=ch&&ch.tones.includes(p);if(!inS&&!inC)continue;
-  s+=`<circle cx="${X(f)}" cy="${Y(g)}" r="13" fill="${inC?'#46dcc8':'#fff4e4'}"${p===root?' stroke="#ff5a6b" stroke-width="4"':''}/><text x="${X(f)}" y="${Y(g)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#260b0e">${NN[p]}</text>`}}
+  s+=`<circle cx="${X(f)}" cy="${Y(g)}" r="13" fill="${inC?'#46dcc8':'#fff4e4'}"${p===root?' stroke="#ff4a2e" stroke-width="4"':''}/><text x="${X(f)}" y="${Y(g)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#140807">${NN[p]}</text>`}}
  return`<svg viewBox="0 0 1064 214" role="img" aria-label="Fretboard with scale notes">${s}</svg>`}
 const cv=$('lane'),cx=cv.getContext('2d');let hits={},CW=0;const SCOL=['#d9a8ff','#9cc7ff','#fff4e4','#ffe27a','#ffb35c','#ff8a7a'];
 const laneRO=new ResizeObserver(()=>{const r=devicePixelRatio||1;CW=cv.clientWidth;if(!CW)return;cv.width=CW*r;cv.height=270*r;cx.setTransform(r,0,0,r,0,0);draw()});laneRO.observe(cv);
 const PPB=()=>Math.max(78,Math.min(120,CW/7));
 function range(){let a=0,b=song.len;if($('loop').checked){a=(Math.max(1,Math.min(song.nb,+$('la').value||1))-1)*song.beats;b=Math.max(a+song.beats,Math.min(song.nb,+$('lb').value||song.nb)*song.beats)}return[a,b]}
 function draw(){if(!song||!CW||mode!=='tab')return;const p=PPB(),x0=Math.max(60,CW*.22),Y=s=>74+(s-1)*33,on=$('loop').checked,[A,B]=range(),inL=on&&pos<B,copies=inL?[0,1,2,3,4,5,6,7,8]:[0];
- cx.clearRect(0,0,CW,270);cx.fillStyle='#4b211a';cx.fillRect(0,56,CW,201);
+ cx.clearRect(0,0,CW,270);cx.fillStyle='#1c1210';cx.fillRect(0,56,CW,201);
  const beatsDraw=(b,o)=>x0+(b+o*(B-A)-pos)*p,vis=x=>x>-60&&x<CW+60,ok=(b,o)=>!inL||(b<B&&(o===0||b>=A));
  cx.textAlign='left';cx.textBaseline='middle';
- for(const o of copies){for(let b=0;b<=song.len;b++){if(!ok(b,o)&&b!==song.len)continue;const x=beatsDraw(b,o);if(!vis(x))continue;const bar=b%song.beats===0;cx.fillStyle=bar?'#d9c0a8':'#76423a';cx.fillRect(x-(bar?1.5:.5),56,bar?3:1,201);if(bar&&b<song.len){cx.fillStyle='#f0c9bd';cx.font='14px Barlow,sans-serif';cx.fillText(b/song.beats+1,x+5,46)}}
+ for(const o of copies){for(let b=0;b<=song.len;b++){if(!ok(b,o)&&b!==song.len)continue;const x=beatsDraw(b,o);if(!vis(x))continue;const bar=b%song.beats===0;cx.fillStyle=bar?'#d9c0a8':'#4b2c24';cx.fillRect(x-(bar?1.5:.5),56,bar?3:1,201);if(bar&&b<song.len){cx.fillStyle='#e2c3ae';cx.font='14px Barlow,sans-serif';cx.fillText(b/song.beats+1,x+5,46)}}
   cx.fillStyle='#fff4e4';cx.font='700 25px "Barlow Condensed","Arial Narrow",sans-serif';for(const c of song.cs){if(!ok(c.b,o))continue;const x=beatsDraw(c.b,o);if(vis(x))cx.fillText(c.n,x+5,22)}}
  for(let s=1;s<=6;s++){cx.fillStyle='#d8d2c8';cx.fillRect(0,Y(s)-(.5+s*.2),CW,1+s*.4)}
  cx.fillStyle='rgba(70,220,200,.25)';cx.fillRect(x0-17,56,34,201);cx.fillStyle='#46dcc8';cx.fillRect(x0-1.5,50,3,212);
  cx.textAlign='center';cx.font='700 19px "Barlow Condensed","Arial Narrow",sans-serif';
  for(const o of copies)song.ev.forEach((e,i)=>{if(!ok(e.b,o))return;const x=beatsDraw(e.b,o);if(!vis(x))return;const h=o?0:hits[i],nowOn=!o&&Math.abs(e.b-pos)<.12;
-  for(const[s,f]of e.n){cx.beginPath();cx.roundRect(x-14,Y(s)-13,28,26,9);cx.fillStyle=h===1||nowOn?'#46dcc8':h===-1?'#8d5a55':SCOL[s-1];cx.fill();cx.fillStyle='#260b0e';cx.fillText(f,x,Y(s)+1)}});
- cx.textAlign='left';cx.font='600 14px Barlow,sans-serif';['e','B','G','D','A','E'].forEach((n,i)=>{cx.fillStyle='#260b0e';cx.fillRect(0,Y(i+1)-10,18,20);cx.fillStyle=SCOL[i];cx.fillText(n,5,Y(i+1)+1)})}
+  for(const[s,f]of e.n){cx.beginPath();cx.roundRect(x-14,Y(s)-13,28,26,9);cx.fillStyle=h===1||nowOn?'#46dcc8':h===-1?'#7d6a62':SCOL[s-1];cx.fill();cx.fillStyle='#140807';cx.fillText(f,x,Y(s)+1)}});
+ cx.textAlign='left';cx.font='600 14px Barlow,sans-serif';['e','B','G','D','A','E'].forEach((n,i)=>{cx.fillStyle='#140807';cx.fillRect(0,Y(i+1)-10,18,20);cx.fillStyle=SCOL[i];cx.fillText(n,5,Y(i+1)+1)})}
 let lastC='',lastB=-1;
 function side(force){const c=chordAt(song.cs,Math.max(0,pos)),i=song.cs.indexOf(c),nx=song.cs[i+1]||song.cs[0],bar=Math.floor(pos/song.beats+1e-6),bt=Math.floor(pos-bar*song.beats+1e-6);
  const k=c?c.n+i+mode:'';if(force||k!==lastC){lastC=k;const n=c?c.n:'–',nt=nx?'Next: '+nx.n:'';if(mode==='chords'){$('cname').textContent=n;$('cdia').innerHTML=diagram(n,shapes(n)[0]?.f);$('cnext').textContent=nt}
@@ -494,11 +522,11 @@ function scales(){scaleStop();const R=sRoot(),S=SC[sc.t],np=sc.t==='blues'?5:S.l
  $('shead').textContent=`${pretty(R)} ${sc.t}`;$('ssub').textContent=`Notes: ${S.map(i=>pretty(spell(R,i))).join(' ')}. Steps: ${S.map(i=>DEG[i].replace('b','♭')).join(' ')}.`;
  const sh={minor:[3,'major'],'minor pentatonic':[3,'major pentatonic'],major:[9,'minor'],'major pentatonic':[9,'minor pentatonic'],dorian:[10,'major'],mixolydian:[5,'major']}[sc.t],info=[...SI[sc.t]];if(sh)info.push(`It has the same notes as ${pretty(roots(sh[1])[(sc.r+sh[0])%12])} ${sh[1]}, so one shape serves both. Only the home note changes.`);
  $('sabout').textContent='About '+(sc.t==='blues'?'the blues scale':sc.t);$('sinfo').innerHTML=info.map(t=>`<li>${t}</li>`).join('');
- const N=17,W=62,X=f=>f?40+(f-.5)*W:20,Y=g=>22+g*30,E=40+N*W;let o=`<rect x="40" y="8" width="${N*W}" height="178" fill="#4b211a"/>`;
+ const N=17,W=62,X=f=>f?40+(f-.5)*W:20,Y=g=>22+g*30,E=40+N*W;let o=`<rect x="40" y="8" width="${N*W}" height="178" fill="#1c1210"/>`;
  for(const f of[3,5,7,9,15,17])o+=`<circle cx="${X(f)}" cy="97" r="7" fill="#e9d6c2" opacity=".35"/>`;for(const y of[67,127])o+=`<circle cx="${X(12)}" cy="${y}" r="7" fill="#e9d6c2" opacity=".35"/>`;
- for(let f=0;f<=N;f++)o+=`<path d="M${40+f*W} 8V186" stroke="#d9c0a8" stroke-width="${f?2:7}"/>`+(f?`<text x="${X(f)}" y="208" text-anchor="middle" font-size="15" fill="#f0c9bd">${f}</text>`:'');
+ for(let f=0;f<=N;f++)o+=`<path d="M${40+f*W} 8V186" stroke="#d9c0a8" stroke-width="${f?2:7}"/>`+(f?`<text x="${X(f)}" y="208" text-anchor="middle" font-size="15" fill="#e2c3ae">${f}</text>`:'');
  for(let g=0;g<6;g++){o+=`<path d="M40 ${Y(g)}H${E}" stroke="#d8d2c8" stroke-width="${1+g*.45}"/>`;for(let f=0;f<=N;f++){const iv=(STR[g]+f-pcOf(R)+120)%12;if(!S.includes(iv))continue;const on=SP.some(n=>n[0]===g+1&&n[1]===f),t=sc.l==='n'?pretty(spell(R,iv)):sc.l==='d'?DEG[iv].replace('b','♭'):f;
-  o+=`<g id="n${g+1}-${f}" data-n="${STR[g]+f}"${on?'':' opacity=".55"'}><circle cx="${X(f)}" cy="${Y(g)}" r="${on?13.5:11}" fill="${on?'#46dcc8':'#fff4e4'}"${iv===0?' stroke="#ff5a6b" stroke-width="4"':''}/><text x="${X(f)}" y="${Y(g)+5}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#260b0e" pointer-events="none">${t}</text></g>`}}
+  o+=`<g id="n${g+1}-${f}" data-n="${STR[g]+f}"${on?'':' opacity=".55"'}><circle cx="${X(f)}" cy="${Y(g)}" r="${on?13.5:11}" fill="${on?'#46dcc8':'#fff4e4'}"${iv===0?' stroke="#ff4a2e" stroke-width="4"':''}/><text x="${X(f)}" y="${Y(g)+5}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#140807" pointer-events="none">${t}</text></g>`}}
  const keepL=$('sfb').scrollLeft;$('sfb').innerHTML=`<svg viewBox="0 0 ${E+6} 214" role="img" aria-label="${R} ${sc.t}, position ${sc.k+1}">${o}</svg>`;$('sfb').scrollLeft=keepL;pref.sc=sc;save()}
 function scaleStop(){if(!sT)return;clearInterval(sT);sT=0;cancelAnimationFrame(sRaf);stopAudioOnly();$('splay').textContent='Hear it';document.querySelectorAll('#sfb .hot').forEach(e=>e.classList.remove('hot'))}
 function scalePlay(){audio();stopAudioOnly();$('splay').textContent='Stop';const q=pattern(SP,sc.p),log=[];let i=0,t=ac.currentTime+.12,last=null;
