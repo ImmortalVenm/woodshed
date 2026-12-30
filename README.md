@@ -29,13 +29,7 @@ Open the address it prints. This uses a separate local database, not your real p
 
 ## Put a change live
 
-Pushing to GitHub does not update the live app. To publish:
-
-```
-npx wrangler deploy
-```
-
-It asks you to sign in to Cloudflare the first time.
+Pushing to `main` publishes the app automatically. Cloudflare watches this repo and runs `npx wrangler deploy`. You can see each build in the Cloudflare dashboard, under the `woodshed` Worker.
 
 ## Sync code
 
