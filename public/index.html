@@ -176,6 +176,8 @@ h1{font-size:46px;background:linear-gradient(#fff4e4 25%,#ffb054 55%,#e2480f 85%
 header{background:linear-gradient(#050303,#160c0a);position:relative;padding-bottom:22px}
 header::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:linear-gradient(112deg,#0000 0 11%,#fff4e4 11% 12.4%,#0000 12.4% 31%,#0b0808 31% 33%,#0000 33% 57%,#fff4e4 57% 57.7%,#0000 57.7% 83%,#0b0808 83% 86%,#0000 86%) 0 0/430px 100%,linear-gradient(58deg,#0000 0 22%,#0b0808 22% 26%,#0000 26% 46%,#fff4e4 46% 47.6%,#0000 47.6% 71%,#0b0808 71% 73%,#0000 73%) 0 0/310px 100%,#f0601a}
 button,select{border:1px solid var(--edge);border-radius:5px;background:linear-gradient(#3b1e18,#1d0f0d)}
+/* Windows draws the open list itself, so it needs solid colours, not the gradient. */
+select{background-color:#1d0f0d;color:#fff4e4}option,optgroup{background:#1d0f0d;color:#fff4e4}option:checked{background:#7a2c12;color:#fff}
 button:hover{border-color:#ff7a26}#songs{padding-top:12px}#songs [aria-pressed=true] small,#songs [aria-current] small{opacity:1}
 button[aria-pressed=true],button[aria-current=page],button.go{background:var(--fire);border-color:#ffc98a;color:#1d0700}
 input[type=number],input[type=text],textarea{border-radius:5px}
